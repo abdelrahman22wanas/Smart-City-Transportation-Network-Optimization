@@ -1,10 +1,11 @@
 import React from 'react';
 import apiClient from '../api/client';
+import { allNodes, existingRoads } from '../data/cairoData';
 
 const STATS = [
-  { label: 'Nodes', value: 25 },
-  { label: 'Roads', value: 43 },
-  { label: 'Network Km', value: '158.6' },
+  { label: 'Nodes', value: allNodes.length },
+  { label: 'Roads', value: existingRoads.length },
+  { label: 'Network Km', value: existingRoads.reduce((sum, road) => sum + road.distance_km, 0).toFixed(1) },
   { label: 'Algorithms', value: 10 },
   { label: 'API Status', value: 'Ready' },
   { label: 'Metro Lines', value: 3 },
