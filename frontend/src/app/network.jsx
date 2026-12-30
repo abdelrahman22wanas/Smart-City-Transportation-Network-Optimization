@@ -9,7 +9,6 @@ function index(data) {
     ...data,
     nodeById: byId(data.nodes),
     roadById: byId(data.roads),
-    proposedById: byId(data.proposed_roads),
   };
 }
 
