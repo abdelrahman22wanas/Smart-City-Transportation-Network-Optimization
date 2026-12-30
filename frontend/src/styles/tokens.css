@@ -1,0 +1,35 @@
+@import '@fontsource-variable/alexandria/index.css';
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+
+/* Colour carries meaning on the map, so each hue has one job everywhere:
+   water = places and roads the algorithm has looked at, route = the answer,
+   tree = the spanning tree, signal = traffic and signals. */
+:root {
+  --panel: #f7f8f6;
+  --surface: #ffffff;
+  --ink: #14202b;
+  --ink-soft: #52606b;
+  --line: #d5dbd9;
+  --control-line: #7b8890;
+  --land: #e9ece7;
+
+  --water: #0b6e8a;
+  --water-wash: #dcebee;
+  --route: #c2255c;
+  --route-wash: #f8e4eb;
+  --tree: #1f7a4d;
+  --signal: #e8a100;
+
+  --display: 'Alexandria Variable', 'IBM Plex Sans Arabic', sans-serif;
+  --text: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif;
+
+  --step--1: 0.8125rem;
+  --step-0: 0.9375rem;
+  --step-1: 1.125rem;
+  --step-3: 1.625rem;
+
+  --radius: 4px;
+  --masthead: 3.5rem;
+}
