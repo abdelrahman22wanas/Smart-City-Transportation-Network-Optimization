@@ -37,6 +37,7 @@ function nodeFeatures(nodes, overrides) {
         properties: {
           key: String(node.id),
           name: node.name,
+          named: Boolean(style?.named),
           radius: style?.radius ?? (facility ? 4 : 5),
           fill: facility && !style ? '#ffffff' : color,
           stroke: facility && !style ? COLOR.ink : '#ffffff',
@@ -101,22 +102,34 @@ function addNetworkLayers(map) {
       'circle-stroke-width': 1.75,
     },
   });
+  const nameLayout = {
+    'text-field': ['get', 'name'],
+    'text-font': FONT_BOLD,
+    'text-size': ['interpolate', ['linear'], ['zoom'], 9, 11, 13, 13.5],
+    'text-variable-anchor': ['left', 'right', 'bottom', 'top', 'top-left', 'top-right', 'bottom-left', 'bottom-right'],
+    'text-radial-offset': 0.75,
+    'text-padding': 1,
+    'text-justify': 'auto',
+    'text-max-width': 7,
+    'symbol-sort-key': ['get', 'rank'],
+  };
+  const namePaint = { 'text-color': ['get', 'label'], 'text-halo-color': '#ffffff', 'text-halo-width': 1.8 };
   map.addLayer({
     id: 'node-name',
     type: 'symbol',
     source: 'nodes',
-    layout: {
-      'text-field': ['get', 'name'],
-      'text-font': FONT_BOLD,
-      'text-size': ['interpolate', ['linear'], ['zoom'], 9, 11, 13, 13.5],
-      'text-variable-anchor': ['left', 'right', 'bottom', 'top', 'top-left', 'top-right', 'bottom-left', 'bottom-right'],
-      'text-radial-offset': 0.75,
-      'text-padding': 1,
-      'text-justify': 'auto',
-      'text-max-width': 7,
-      'symbol-sort-key': ['get', 'rank'],
-    },
-    paint: { 'text-color': ['get', 'label'], 'text-halo-color': '#ffffff', 'text-halo-width': 1.8 },
+    filter: ['!', ['get', 'named']],
+    layout: nameLayout,
+    paint: namePaint,
+  });
+  // Stops on a route keep their names even where the map is crowded.
+  map.addLayer({
+    id: 'stop-name',
+    type: 'symbol',
+    source: 'nodes',
+    filter: ['get', 'named'],
+    layout: { ...nameLayout, 'text-overlap': 'always' },
+    paint: namePaint,
   });
   // Invisible, but placed first: keeps names from covering any place's dot.
   map.addLayer({

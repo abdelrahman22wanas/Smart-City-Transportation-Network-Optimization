@@ -1,6 +1,6 @@
 /* A scene is what a section wants drawn on the map:
      lines:  [{ id, line, color, width, dashed?, opacity? }]  drawn in order
-     nodes:  { [nodeId]: { color, radius, ring?, quiet? } }   overrides
+     nodes:  { [nodeId]: { color, radius, ring?, quiet? } }   overrides; `named` always shows the name
      trace:  { line, color }  the answer: draws itself along the streets once
      fit:    [nodeId]  places to keep in view
      fitKey: string    the camera moves only when this changes */
@@ -79,8 +79,8 @@ export const trafficRoad = (road, time) => ({
 
 /** Line and dots for a single finished journey. */
 export function journeyScene(path, roadById) {
-  const nodes = Object.fromEntries(path.map((id) => [id, { color: COLOR.route, radius: 6 }]));
-  [path[0], path.at(-1)].forEach((id) => { nodes[id] = { color: COLOR.route, radius: 8 }; });
+  const nodes = Object.fromEntries(path.map((id) => [id, { color: COLOR.route, radius: 6, named: true }]));
+  [path[0], path.at(-1)].forEach((id) => { nodes[id] = { color: COLOR.route, radius: 8, named: true }; });
   return { trace: { line: pathLine(path, roadById), color: COLOR.route }, nodes };
 }
 
