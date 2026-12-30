@@ -131,7 +131,7 @@ export function PlaceSelect({ label, value, onChange, filter = () => true, ...re
 
 export function TimeSelect({ value, onChange }) {
   const { times_of_day: times } = useNetwork();
-  const options = times.map((time) => ({ value: time, label: time[0].toUpperCase() + time.slice(1) }));
+  const options = times.map((time) => ({ value: time, label: capital(time) }));
   return <Select label="Time of day" value={value} onChange={onChange} options={options} />;
 }
 
@@ -149,6 +149,64 @@ export function Stops({ ids }) {
     </ol>
   );
 }
+
+export function Checkbox({ label, checked, onChange }) {
+  return (
+    <label className="check">
+      <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} />
+      {label}
+    </label>
+  );
+}
+
+/** How long the algorithm took, beside the result it produced. `where` explains the letters. */
+export function Timing({ response, where }) {
+  const ms = response.execution_time_ms;
+  return (
+    <p className="quiet">
+      Worked out in {ms < 0.1 ? 'under 0.1' : ms.toFixed(1)} ms. Worst case: {response.complexity.time.replaceAll('*', '×')}, where {where}.
+    </p>
+  );
+}
+
+/** A table. `columns` is a list of { head, cell(row), figure? }; the first column names the row. */
+export function Table({ columns, rows, rowKey = (row) => row.id }) {
+  const align = (column) => (column.figure ? 'figure' : undefined);
+  const [first, ...others] = columns;
+  return (
+    <table>
+      <thead>
+        <tr>
+          {columns.map((column) => (
+            <th key={column.head} scope="col" className={align(column)}>{column.head}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr key={rowKey(row)}>
+            <th scope="row">{first.cell(row)}</th>
+            {others.map((column) => (
+              <td key={column.head} className={align(column)}>{column.cell(row)}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+export function More({ summary, children }) {
+  return (
+    <details>
+      <summary>{summary}</summary>
+      {children}
+    </details>
+  );
+}
+
+export const count = (value) => Math.round(value).toLocaleString('en');
+export const capital = (word) => word[0].toUpperCase() + word.slice(1);
 
 /** Tells screen readers a result has arrived. Keep it mounted; change its text. */
 export function Announce({ children }) {
