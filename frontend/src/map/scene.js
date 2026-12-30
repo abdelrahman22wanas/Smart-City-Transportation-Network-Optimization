@@ -59,3 +59,27 @@ export function lineUpTo(line, share) {
   }
   return drawn;
 }
+
+/* Traffic as a share of capacity, light to dark. Same cut-offs as the backend. */
+export const TRAFFIC = [
+  { label: 'Under 50%', from: 0, color: '#d99a1c' },
+  { label: '50 to 75%', from: 0.5, color: '#b57400' },
+  { label: '75 to 90%', from: 0.75, color: '#854e00' },
+  { label: 'Over 90%', from: 0.9, color: '#4d2a00' },
+];
+
+export const trafficColor = (share) => TRAFFIC.findLast((band) => share >= band.from).color;
+
+export const trafficRoad = (road, time) => ({
+  id: road.id,
+  line: road.line,
+  color: trafficColor(road.traffic[time] / road.capacity),
+  width: 3,
+});
+
+/** Line and dots for a single finished journey. */
+export function journeyScene(path, roadById) {
+  const nodes = Object.fromEntries(path.map((id) => [id, { color: COLOR.route, radius: 6 }]));
+  [path[0], path.at(-1)].forEach((id) => { nodes[id] = { color: COLOR.route, radius: 8 }; });
+  return { trace: { line: pathLine(path, roadById), color: COLOR.route }, nodes };
+}

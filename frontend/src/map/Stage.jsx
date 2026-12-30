@@ -3,7 +3,9 @@ import { createPortal } from 'react-dom';
 import { restingScene } from './scene.js';
 import { useNetworkState } from '../app/network.jsx';
 
-const CityMap = lazy(() => import('./CityMap.jsx'));
+// Losing the map must not take the tools with it.
+const NoMap = () => <p className="map-problem" role="status">The map didn’t load. Reload the page to try again. The tools and results still work.</p>;
+const CityMap = lazy(() => import('./CityMap.jsx').catch(() => ({ default: NoMap })));
 const StageContext = createContext(null);
 
 export function StageProvider({ children }) {
@@ -58,4 +60,23 @@ export function useScene(scene, onPick) {
 export function StageFooter({ children }) {
   const { footer } = useContext(StageContext);
   return footer ? createPortal(children, footer) : null;
+}
+
+/** What the line colours on the map mean. `items` is a list of { label, color }. */
+export function Legend({ title, items }) {
+  return (
+    <StageFooter>
+      <div className="legend">
+        <p>{title}</p>
+        <ul>
+          {items.map(({ label, color, dashed, dot }) => (
+            <li key={label}>
+              <span className={`key${dashed ? ' dashed' : ''}${dot ? ' dot' : ''}`} style={{ '--key': color }} />
+              {label}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </StageFooter>
+  );
 }
