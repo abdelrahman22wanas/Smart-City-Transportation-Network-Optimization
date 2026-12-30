@@ -58,6 +58,7 @@ npm run dev
 
 ## API Endpoints Reference
 - `GET /health`
+- `GET /api/network` - nodes, roads, transit and map geometry
 - `GET /api/mst?algorithm=kruskal&include_new=true`
 - `GET /api/route?from=1&to=5&time=morning&mode=emergency`
 - `GET /api/dp/bus-scheduling`

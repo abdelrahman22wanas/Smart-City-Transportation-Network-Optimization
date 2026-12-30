@@ -241,11 +241,11 @@ export default function App() {
                 <div className="hero-stats">
                   <div className="hero-stat-card">
                     <span>Nodes</span>
-                    <strong>25</strong>
+                    <strong>{allNodes.length}</strong>
                   </div>
                   <div className="hero-stat-card">
                     <span>Roads</span>
-                    <strong>43</strong>
+                    <strong>{existingRoads.length}</strong>
                   </div>
                   <div className="hero-stat-card">
                     <span>API Status</span>

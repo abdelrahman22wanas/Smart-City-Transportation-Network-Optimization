@@ -15,6 +15,7 @@ from backend.routers.dp import router as dp_router
 from backend.routers.greedy import router as greedy_router
 from backend.routers.ml import router as ml_router
 from backend.routers.mst import router as mst_router
+from backend.routers.network import router as network_router
 from backend.routers.routing import router as routing_router
 from backend.utils.logger import get_logger
 
@@ -62,6 +63,7 @@ async def global_exception_handler(request: Request, exc: Exception) -> JSONResp
     )
 
 
+app.include_router(network_router)
 app.include_router(mst_router)
 app.include_router(routing_router)
 app.include_router(dp_router)

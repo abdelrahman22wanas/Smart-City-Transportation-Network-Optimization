@@ -52,7 +52,6 @@ export const existingRoads = [
   { from: 12, to: 1, distance_km: 12.7, capacity_veh_h: 2800, condition: 6, travel_time_min: 19, cost: 3750 },
   { from: 13, to: 4, distance_km: 45, capacity_veh_h: 4000, condition: 10, travel_time_min: 65, cost: 13200 },
   { from: 14, to: 13, distance_km: 35.5, capacity_veh_h: 3800, condition: 9, travel_time_min: 51, cost: 10400 },
-  { from: 15, to: 7, distance_km: 9.8, capacity_veh_h: 3000, condition: 9, travel_time_min: 14, cost: 2900 },
   { from: 'F1', to: 5, distance_km: 7.5, capacity_veh_h: 3500, condition: 9, travel_time_min: 11, cost: 2200 },
   { from: 'F1', to: 'F2', distance_km: 9.2, capacity_veh_h: 3200, condition: 8, travel_time_min: 13, cost: 2700 },
   { from: 'F1', to: 'F6', distance_km: 5.5, capacity_veh_h: 2500, condition: 8, travel_time_min: 9, cost: 1650 },
@@ -65,11 +64,8 @@ export const existingRoads = [
   { from: 'F2', to: 'F5', distance_km: 2.1, capacity_veh_h: 2400, condition: 9, travel_time_min: 4, cost: 630 },
   { from: 'F3', to: 'F4', distance_km: 3.8, capacity_veh_h: 2200, condition: 8, travel_time_min: 6, cost: 1140 },
   { from: 'F4', to: 3, distance_km: 1.2, capacity_veh_h: 2000, condition: 9, travel_time_min: 2, cost: 360 },
-  { from: 'F5', to: 'F2', distance_km: 2.1, capacity_veh_h: 2400, condition: 9, travel_time_min: 4, cost: 630 },
-  { from: 'F6', to: 'F1', distance_km: 5.5, capacity_veh_h: 2500, condition: 8, travel_time_min: 9, cost: 1650 },
   { from: 'F8', to: 'F6', distance_km: 4.3, capacity_veh_h: 2600, condition: 8, travel_time_min: 7, cost: 1290 },
   { from: 'F9', to: 'F5', distance_km: 1.5, capacity_veh_h: 2000, condition: 10, travel_time_min: 3, cost: 450 },
-  { from: 'F10', to: 'F1', distance_km: 12.8, capacity_veh_h: 2400, condition: 8, travel_time_min: 19, cost: 3840 },
 ];
 
 export const potentialNewRoads = [
