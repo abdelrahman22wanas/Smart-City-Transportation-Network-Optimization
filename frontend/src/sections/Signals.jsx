@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNetwork } from '../app/network.jsx';
 import { useRun } from '../api/useRun.js';
 import { Legend, useScene } from '../map/Stage.jsx';
-import { COLOR, TRAFFIC, allPlaces, journeyScene, quietRoad, trafficRoad } from '../map/scene.js';
+import { COLOR, TRAFFIC, allPlaces, journeyScene, quietRoad, trafficRoad, uniqueRoads } from '../map/scene.js';
 import { Announce, Button, Choice, Facts, Notice, PlaceSelect, Stops, Table, TimeSelect, Timing, count } from '../ui/index.jsx';
 
 const HOSPITALS = ['F9', 'F10'];
@@ -56,8 +56,11 @@ function Junction() {
   );
   useScene(scene, setPlace);
 
-  const junction = data?.[0].result.signal_priorities.find((entry) => entry.node_id === place);
-  const roads = junction?.incoming_roads ?? [];
+  // Never show one time's order under another while a request is on its way.
+  const result = data?.[0].result.time_of_day === time ? data[0].result : null;
+  const junction = result?.signal_priorities.find((entry) => entry.node_id === place);
+  const roads = uniqueRoads(junction?.incoming_roads ?? []);
+  const otherEnd = (road) => nodeById.get(road.from === place ? road.to : road.from).name;
   const busiest = Math.max(1, ...roads.map((road) => road.flow));
   return (
     <>
@@ -66,6 +69,7 @@ function Junction() {
         <TimeSelect value={time} onChange={setTime} />
         <PlaceSelect label="Junction" value={place} onChange={setPlace} />
       </div>
+      <Announce>{junction && `Green order at ${nodeById.get(place).name}, ${time}: ${roads.map(otherEnd).join(', ')}`}</Announce>
       {status === 'failed' && (
         <Notice action="Try again" onAction={() => run(['/api/greedy/signals', { time }])}>{message}</Notice>
       )}
@@ -76,7 +80,7 @@ function Junction() {
           <ol className="bars">
             {roads.map((road) => (
               <li key={road.road_id}>
-                <span>{nodeById.get(road.from === place ? road.to : road.from).name}</span>
+                <span>{otherEnd(road)}</span>
                 <span className="figure">{count(road.flow)}</span>
                 <span className="bar" style={{ '--share': road.flow / busiest }} />
               </li>
@@ -86,7 +90,6 @@ function Junction() {
             Vehicles an hour on the road to each place. Each junction is decided on its own, so queues at the next one
             are not considered.
           </p>
-          <Timing response={data[0]} where="V is junctions and d is the roads meeting at each" />
         </section>
       )}
       <Legend title="Traffic, share of capacity" items={TRAFFIC} />
@@ -169,7 +172,7 @@ function Emergency() {
                   { head: 'Priority score', figure: true, cell: (entry) => entry.severity.toFixed(1) },
                 ]}
               />
-              <p className="quiet">The score rises with population, and for business, government and transport hubs.</p>
+              <p className="quiet">The score rises with population, and for hospitals, business districts, government sites and transport hubs.</p>
             </>
           )}
           <Timing response={data[0]} where="E is roads and V is places" />

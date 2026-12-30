@@ -83,3 +83,13 @@ export function journeyScene(path, roadById) {
   [path[0], path.at(-1)].forEach((id) => { nodes[id] = { color: COLOR.route, radius: 8 }; });
   return { trace: { line: pathLine(path, roadById), color: COLOR.route }, nodes };
 }
+
+/** The dataset lists one road twice, once in each direction. Keep the first of each. */
+export function uniqueRoads(roads) {
+  const byId = new Map();
+  roads.forEach((road) => {
+    const id = roadId(road.from, road.to);
+    if (!byId.has(id)) byId.set(id, road);
+  });
+  return [...byId.values()];
+}

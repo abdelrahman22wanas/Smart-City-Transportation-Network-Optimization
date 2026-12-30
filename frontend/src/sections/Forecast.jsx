@@ -104,10 +104,13 @@ function Accuracy({ model }) {
   return (
     <section>
       <h2>How good is it?</h2>
-      <p>On {model.testing_samples} counts it had not seen, it was off by {count(model.mae)} vehicles an hour on average.</p>
+      <p>
+        On {model.testing_samples} records kept out of training, it was off by {count(model.mae)} vehicles an hour on
+        average.
+      </p>
       <p className="quiet">
-        It learned from the other {model.training_samples} counts, so most forecasts here are for numbers it has already
-        seen. It explains {Math.round(model.r2_score * 100)}% of the variation in the unseen counts.
+        Treat that as a best case. Some of those records repeat ones it trained on, because the dataset lists several
+        roads twice. Most forecasts here are also for numbers it has already seen.
       </p>
     </section>
   );
