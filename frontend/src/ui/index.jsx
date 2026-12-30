@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { useNetwork } from '../app/network.jsx';
 
 export function Field({ label, children }) {
   const id = useId();
@@ -100,4 +101,56 @@ export function Notice({ action, onAction, children }) {
       {action && <button type="button" className="text-button" onClick={onAction}>{action}</button>}
     </div>
   );
+}
+
+const parseId = (value) => (/^\d+$/.test(value) ? Number(value) : value);
+
+/** Choose any place in the network, or only those passing `filter`. */
+export function PlaceSelect({ label, value, onChange, filter = () => true, ...rest }) {
+  const { nodes } = useNetwork();
+  const groups = [
+    ['Districts', nodes.filter((node) => node.kind === 'district' && filter(node))],
+    ['Landmarks', nodes.filter((node) => node.kind === 'facility' && filter(node))],
+  ].filter(([, members]) => members.length);
+  return (
+    <Field label={label}>
+      {(id) => (
+        <select id={id} value={value} onChange={(event) => onChange(parseId(event.target.value))} {...rest}>
+          {groups.map(([group, members]) => (
+            <optgroup key={group} label={group}>
+              {members.map((node) => (
+                <option key={node.id} value={node.id}>{node.name}</option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      )}
+    </Field>
+  );
+}
+
+export function TimeSelect({ value, onChange }) {
+  const { times_of_day: times } = useNetwork();
+  const options = times.map((time) => ({ value: time, label: time[0].toUpperCase() + time.slice(1) }));
+  return <Select label="Time of day" value={value} onChange={onChange} options={options} />;
+}
+
+/** Places in travel order, named in both languages like the city's signs. */
+export function Stops({ ids }) {
+  const { nodeById } = useNetwork();
+  return (
+    <ol className="stops">
+      {ids.map((id) => (
+        <li key={id}>
+          <span>{nodeById.get(id).name}</span>
+          <span lang="ar" dir="rtl">{nodeById.get(id).name_ar}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Tells screen readers a result has arrived. Keep it mounted; change its text. */
+export function Announce({ children }) {
+  return <p className="visually-hidden" role="status">{children}</p>;
 }
