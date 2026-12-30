@@ -42,9 +42,9 @@ function searchScene(network, search, step, ends) {
   settled.forEach((id) => {
     nodes[id] = { color: COLOR.water, radius: 6, quiet: finished };
   });
-  if (finished) search.path.forEach((id) => { nodes[id] = { color: COLOR.route, radius: 6 }; });
+  if (finished) search.path.forEach((id) => { nodes[id] = { color: COLOR.route, radius: 6, named: true }; });
   else if (step > 0) nodes[search.visited_nodes[step - 1]] = { color: COLOR.water, radius: 7, ring: true };
-  ends.forEach((id) => { nodes[id] = { color: COLOR.route, radius: 8, ring: nodes[id]?.ring }; });
+  ends.forEach((id) => { nodes[id] = { color: COLOR.route, radius: 8, ring: nodes[id]?.ring, named: true }; });
   return { lines, nodes };
 }
 
