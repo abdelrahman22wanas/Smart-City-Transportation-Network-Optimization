@@ -61,3 +61,22 @@ export function StageFooter({ children }) {
   const { footer } = useContext(StageContext);
   return footer ? createPortal(children, footer) : null;
 }
+
+/** What the line colours on the map mean. `items` is a list of { label, color }. */
+export function Legend({ title, items }) {
+  return (
+    <StageFooter>
+      <div className="legend">
+        <p>{title}</p>
+        <ul>
+          {items.map(({ label, color, dashed, dot }) => (
+            <li key={label}>
+              <span className={`key${dashed ? ' dashed' : ''}${dot ? ' dot' : ''}`} style={{ '--key': color }} />
+              {label}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </StageFooter>
+  );
+}

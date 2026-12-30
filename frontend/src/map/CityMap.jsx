@@ -245,7 +245,7 @@ export default function CityMap({ nodes, scene, onPick }) {
     if (bounds.isEmpty()) return;
     const phone = window.matchMedia(PHONE).matches;
     map.current.fitBounds(bounds, {
-      padding: phone ? { top: 44, right: 50, bottom: 88, left: 36 } : { top: 70, right: 90, bottom: 140, left: 80 },
+      padding: phone ? { top: 44, right: 50, bottom: 88, left: 36 } : { top: 70, right: 130, bottom: 140, left: 80 },
       maxZoom: 13,
       duration: reducedMotion() ? 0 : 900,
     });

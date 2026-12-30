@@ -4,7 +4,7 @@ import { useRun } from '../api/useRun.js';
 import { useScene } from '../map/Stage.jsx';
 import { ReplayBar, useReplay } from '../map/Replay.jsx';
 import { COLOR, allPlaces, pathLine, quietRoad } from '../map/scene.js';
-import { Announce, Button, Choice, Facts, Notice, PlaceSelect, Stops, TimeSelect } from '../ui/index.jsx';
+import { Announce, Button, Choice, Facts, Notice, PlaceSelect, Stops, TimeSelect, Timing } from '../ui/index.jsx';
 
 const MODES = [
   { value: 'traffic', label: 'In traffic' },
@@ -136,7 +136,7 @@ export default function Route() {
       {status === 'failed' && <Notice>{message}</Notice>}
       {answer && (
         <div aria-busy={busy}>
-          <RouteResult answer={answer} mode={form.mode} roadById={roadById} nodeById={nodeById} />
+          <RouteResult answer={answer} response={data[0]} mode={form.mode} roadById={roadById} nodeById={nodeById} />
           <Race race={race} shown={shown} onShow={setShown} />
           <ReplayBar replay={replay} caption={caption} label="Search replay" />
         </div>
@@ -145,7 +145,7 @@ export default function Route() {
   );
 }
 
-function RouteResult({ answer, mode, roadById, nodeById }) {
+function RouteResult({ answer, response, mode, roadById, nodeById }) {
   const km = answer.edges.reduce((sum, edge) => sum + roadById.get(edge.road_id).distance_km, 0);
   const minutes = answer.estimated_travel_time_hours && Math.round(answer.estimated_travel_time_hours * 60);
   return (
@@ -162,6 +162,7 @@ function RouteResult({ answer, mode, roadById, nodeById }) {
       <p className="quiet">
         Distances come from the project dataset, so they can differ from the street route drawn on the map.
       </p>
+      <Timing response={response} where="E is roads and V is places" />
     </section>
   );
 }
