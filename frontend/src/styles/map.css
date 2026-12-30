@@ -1,0 +1,160 @@
+.stage .map {
+  position: absolute;
+  inset: 0;
+  font-family: var(--text);
+}
+
+.map .maplibregl-ctrl-group {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+.map .maplibregl-ctrl-group button {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.map-problem {
+  position: absolute;
+  top: 0.75rem;
+  left: 50%;
+  translate: -50%;
+  max-width: calc(100% - 7rem);
+  margin: 0;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--surface);
+  font-size: var(--step--1);
+}
+
+.stage-footer {
+  position: absolute;
+  z-index: 2;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  pointer-events: none;
+}
+
+.stage-footer > * {
+  pointer-events: auto;
+}
+
+.replay {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: 0.75rem 1.25rem 0.75rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.replay > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.replay p {
+  overflow: hidden;
+  margin: 0;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.replay button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  cursor: pointer;
+}
+
+.replay button svg {
+  fill: var(--surface);
+}
+
+.replay input {
+  display: block;
+  width: 100%;
+  height: 1.5rem;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.replay input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--water) var(--done), var(--line) var(--done));
+}
+
+.replay input::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--water) var(--done), var(--line) var(--done));
+}
+
+.replay input::-webkit-slider-thumb {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: -7px;
+  border: 3px solid var(--water);
+  border-radius: 50%;
+  background: var(--surface);
+  appearance: none;
+}
+
+.replay input::-moz-range-thumb {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 3px solid var(--water);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+@media (max-width: 48rem) {
+  .stage-footer {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
+  }
+
+  .replay {
+    gap: 0.75rem;
+    padding: 0.375rem 0.875rem 0.375rem 0.375rem;
+  }
+
+  .replay button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .replay p {
+    font-size: var(--step--1);
+  }
+}
+
+.replay input:focus-visible {
+  outline: none;
+}
+
+.replay input:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--water);
+  outline-offset: 2px;
+}
+
+.replay input:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--water);
+  outline-offset: 2px;
+}
