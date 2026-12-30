@@ -52,7 +52,7 @@ function computeDashboardMetrics() {
 const defaultDashboardMetrics = computeDashboardMetrics();
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('Home');
+  const [activeTab, setActiveTab] = useState(() => new URLSearchParams(window.location.search).get('classic') || 'Home');
   const [mstResult, setMstResult] = useState(null);
   const [routeResult, setRouteResult] = useState(null);
   const [compareResult, setCompareResult] = useState(null);

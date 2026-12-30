@@ -2,10 +2,12 @@ import { useEffect, useRef } from 'react';
 import { NetworkProvider, useNetworkState } from './network.jsx';
 import { SECTIONS } from './sections.jsx';
 import { useHashRoute } from './useHashRoute.js';
+import { Stage, StageProvider } from '../map/Stage.jsx';
 import { Notice } from '../ui/index.jsx';
 import '../styles/tokens.css';
 import '../styles/shell.css';
 import '../styles/ui.css';
+import '../styles/map.css';
 
 const SECTION_IDS = SECTIONS.map((section) => section.id);
 
@@ -44,7 +46,7 @@ function Layout() {
         {status === 'error' && <Notice action="Try again" onAction={retry}>{message}</Notice>}
         {status === 'ready' && <Panel key={current} />}
       </main>
-      <div className="stage" />
+      <Stage />
     </div>
   );
 }
@@ -52,7 +54,9 @@ function Layout() {
 export default function Shell() {
   return (
     <NetworkProvider>
-      <Layout />
+      <StageProvider>
+        <Layout />
+      </StageProvider>
     </NetworkProvider>
   );
 }

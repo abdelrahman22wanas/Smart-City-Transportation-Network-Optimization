@@ -1,9 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-// The redesign lives behind ?next until its first full screen is ready.
-const showNext = new URLSearchParams(window.location.search).has('next');
-const load = showNext ? import('./app/Shell.jsx') : import('./App.jsx');
+// Screens that aren't rebuilt yet stay reachable at ?classic=<name>.
+const showClassic = new URLSearchParams(window.location.search).has('classic');
+const load = showClassic ? import('./App.jsx') : import('./app/Shell.jsx');
 
 load.then(({ default: Root }) => {
   createRoot(document.getElementById('root')).render(
