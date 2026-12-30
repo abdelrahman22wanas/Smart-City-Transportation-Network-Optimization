@@ -120,7 +120,7 @@ function Emergency() {
     }
     const journey = journeyScene(result.path, roadById);
     result.preempted_intersections.forEach(({ node_id: id }) => {
-      journey.nodes[id] = { color: COLOR.signal, radius: 8, ring: true };
+      journey.nodes[id] = { color: COLOR.signal, radius: 8, ring: true, named: true };
     });
     return { lines, ...journey, fit: result.path, fitKey: `emergency-${form.from}-${form.to}` };
   }, [network, roadById, result, form]);

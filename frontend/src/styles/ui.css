@@ -316,6 +316,7 @@ summary {
 }
 
 th .text-button {
+  min-height: 1.5rem;
   padding-block: 0;
   text-align: left;
 }

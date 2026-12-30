@@ -29,7 +29,11 @@ The system is split into a Python FastAPI backend and a React frontend. All core
 - `backend/algorithms/` - all algorithm implementations
 - `backend/routers/` - FastAPI route handlers
 - `backend/main.py` - FastAPI app entrypoint
-- `frontend/src/` - React application, components, and styling
+- `backend/data/map_geometry.json` - saved street shapes for the map, built by `scripts/build_map_geometry.py`
+- `frontend/src/app/` - page shell, navigation and shared network data
+- `frontend/src/map/` - the map, replay controls and what is drawn on it
+- `frontend/src/sections/` - one file per screen: Route, Network, Transit, Signals, Forecast
+- `frontend/src/ui/`, `frontend/src/styles/` - form controls, chart and design tokens
 - `docker-compose.yml` - full-stack orchestration
 
 ## Setup & Installation
@@ -56,6 +60,13 @@ npm install
 npm run dev
 ```
 
+Open http://localhost:5173. The street background comes from OpenFreeMap and needs an internet connection but no API key. Without it, the network and results still draw.
+
+### Tests
+```bash
+python -m unittest
+```
+
 ## API Endpoints Reference
 - `GET /health`
 - `GET /api/network` - nodes, roads, transit and map geometry
@@ -76,7 +87,8 @@ npm run dev
 - The ML model predicts road-level traffic flow from historical temporal patterns.
 
 ## Screenshots
-![image](https://i.ibb.co/3mWXQ94Z/Screenshot-2026-05-12-004631.png)
+![The Route screen: a route from Maadi to Heliopolis on the map of Cairo](docs/route.png)
+![The Forecast screen: recorded and forecast traffic by time of day](docs/forecast.png)
 
 ## ML Traffic Prediction
 The traffic model is trained on the road-level temporal flow data for morning, afternoon, evening, and night. It predicts vehicle flow from a road ID and time of day, then returns the predicted value alongside the actual value and model metrics.
