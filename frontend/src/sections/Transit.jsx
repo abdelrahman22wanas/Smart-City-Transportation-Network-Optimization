@@ -99,7 +99,9 @@ export default function Transit() {
       )}
       <section>
         <h2>Bus routes</h2>
-        <p>Select a route to pick it out on the map.</p>
+        <p>
+          Select a route to pick it out on the map. Where the dataset has no road between two stops, the line is straight.
+        </p>
         <Table
           rows={network.bus_routes}
           columns={[

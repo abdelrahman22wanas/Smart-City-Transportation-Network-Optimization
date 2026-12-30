@@ -3,7 +3,7 @@ import { useNetwork } from '../app/network.jsx';
 import { useRun } from '../api/useRun.js';
 import { Legend, useScene } from '../map/Stage.jsx';
 import { ReplayBar, useReplay } from '../map/Replay.jsx';
-import { COLOR, allPlaces, quietRoad, roadId } from '../map/scene.js';
+import { COLOR, allPlaces, quietRoad, roadId, uniqueRoads } from '../map/scene.js';
 import { Announce, Button, Checkbox, Choice, Facts, More, Notice, NumberField, Table, Timing, count } from '../ui/index.jsx';
 
 const DASHED = { dashed: true, width: 2 };
@@ -37,7 +37,7 @@ const useRoadName = () => {
 /** Every road the algorithm looked at, in order, and whether it was kept. */
 function decisions(result) {
   const kept = new Set(result.mst_edges.map((edge) => edge.road_id));
-  return (result.inspected_edges ?? result.mst_edges).map((edge) => ({ ...edge, kept: kept.has(edge.road_id) }));
+  return uniqueRoads(result.inspected_edges ?? result.mst_edges).map((edge) => ({ ...edge, kept: kept.has(edge.road_id) }));
 }
 
 function treeScene(network, roads, steps, step) {
@@ -90,8 +90,8 @@ function Connect() {
   return (
     <>
       <p>
-        Find the smallest set of roads that still reaches every place. Roads serving hospitals, the airport and crowded
-        districts are favoured.
+        Find the fewest roads that still reach every place. Shorter roads are better, and roads serving large districts,
+        hospitals, the airport and other key sites count as shorter than they are.
       </p>
       <form
         className="form"
@@ -155,8 +155,8 @@ function TreeResult({ response, steps, proposed }) {
       />
       <p className="quiet">
         {algorithm === 'kruskal'
-          ? 'Kruskal takes the shortest remaining road anywhere in the city, and skips it if its ends are already connected.'
-          : 'Prim grows outward from Maadi, always adding the shortest road to a place not yet reached.'}
+          ? 'Kruskal takes the best remaining road anywhere in the city, and skips it if its ends are already connected.'
+          : 'Prim grows outward from Maadi, always adding the best road to a place not yet reached.'}
       </p>
       {proposed && added.length === 0 && (
         <p className="quiet">
@@ -212,6 +212,8 @@ function Repair() {
   }, [run]);
 
   const result = data?.[0].result;
+  const repairs = result ? uniqueRoads(result.selected_roads) : [];
+  const repeated = result ? result.selected_roads.length - repairs.length : 0;
   const scene = useMemo(() => {
     const chosen = new Set(result?.selected_roads.map((road) => roadId(road.from, road.to)));
     const lines = network.roads.filter((road) => !chosen.has(road.id)).map(quietRoad);
@@ -251,21 +253,21 @@ function Repair() {
         />
         <Button busy={busy}>{busy ? 'Choosing repairs…' : 'Choose repairs'}</Button>
       </form>
-      <Announce>{status === 'done' && `${result.selected_roads.length} repairs chosen`}</Announce>
+      <Announce>{status === 'done' && `${repairs.length} repairs chosen`}</Announce>
       {status === 'failed' && <Notice>{message}</Notice>}
       {result && (
         <section aria-busy={busy}>
-          <h2>{repairTitle(result.selected_roads.length)}</h2>
+          <h2>{repairTitle(repairs.length)}</h2>
           <Facts
             items={[
               ['Spent', `${count(result.used_budget_million_egp)} million EGP`],
               ['Left over', `${count(result.remaining_budget_million_egp)} million EGP`],
             ]}
           />
-          {result.selected_roads.length === 0 && <p>Try a larger budget.</p>}
-          {result.selected_roads.length > 0 && (
+          {repairs.length === 0 && <p>Try a larger budget.</p>}
+          {repairs.length > 0 && (
             <Table
-              rows={result.selected_roads}
+              rows={repairs}
               rowKey={(road) => roadId(road.from, road.to)}
               columns={[
                 { head: 'Road', cell: roadName },
@@ -273,6 +275,11 @@ function Repair() {
                 { head: 'Cost (million EGP)', figure: true, cell: (road) => count(road.estimated_repair_cost_million_egp) },
               ]}
             />
+          )}
+          {repeated > 0 && (
+            <p className="quiet">
+              The dataset lists 6th October City to Sheikh Zayed twice, so the amount spent counts that repair twice.
+            </p>
           )}
           <p className="quiet">Costs are estimates from each road’s length and condition. The dataset has no repair prices.</p>
           <Timing response={data[0]} where="N is roads and B is the budget" />
