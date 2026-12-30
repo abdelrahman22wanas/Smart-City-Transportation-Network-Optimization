@@ -4,7 +4,7 @@ import { useRun } from '../api/useRun.js';
 import { useScene } from '../map/Stage.jsx';
 import { ReplayBar, useReplay } from '../map/Replay.jsx';
 import { COLOR, allPlaces, pathLine, quietRoad } from '../map/scene.js';
-import { Button, Choice, Facts, Notice, PlaceSelect, Stops, TimeSelect } from '../ui/index.jsx';
+import { Announce, Button, Choice, Facts, Notice, PlaceSelect, Stops, TimeSelect } from '../ui/index.jsx';
 
 const MODES = [
   { value: 'traffic', label: 'In traffic' },
@@ -70,10 +70,12 @@ export default function Route() {
     });
     clear();
   };
-  const pickPlace = (id) => {
-    change({ [nextPick]: id });
-    setNextPick(nextPick === 'from' ? 'to' : 'from');
+  // After one end is chosen, the next place picked on the map sets the other.
+  const choose = (patch) => {
+    change(patch);
+    setNextPick('from' in patch ? 'to' : 'from');
   };
+  const pickPlace = (id) => choose({ [nextPick]: id });
 
   const answer = data?.[0].result;
   const race = data?.[1].result;
@@ -95,9 +97,9 @@ export default function Route() {
       ...searchScene(network, search, replay.step, ends),
       trace,
       fit: [...search.visited_nodes, ...search.path],
-      fitKey: `${form.from}-${form.to}`,
+      fitKey: `${form.from}-${form.to}-${shown}`,
     };
-  }, [network, search, replay.step, trace, form.from, form.to]);
+  }, [network, search, replay.step, trace, form.from, form.to, shown]);
   useScene(scene, pickPlace);
 
   const name = (id) => nodeById.get(id).name;
@@ -121,15 +123,16 @@ export default function Route() {
         }}
       >
         <div className="pair">
-          <PlaceSelect label="From" value={form.from} onChange={(from) => change({ from })} onFocus={() => setNextPick('from')} />
-          <PlaceSelect label="To" value={form.to} onChange={(to) => change({ to })} onFocus={() => setNextPick('to')} />
+          <PlaceSelect label="From" value={form.from} onChange={(from) => choose({ from })} onFocus={() => setNextPick('from')} />
+          <PlaceSelect label="To" value={form.to} onChange={(to) => choose({ to })} onFocus={() => setNextPick('to')} />
         </div>
         <Choice label="Route type" value={form.mode} onChange={(mode) => change({ mode })} options={MODES} />
         {form.mode === 'traffic' && <TimeSelect value={form.time} onChange={(time) => change({ time })} />}
         <Button busy={busy}>{busy ? 'Finding route…' : 'Find route'}</Button>
       </form>
 
-      {status === 'idle' && <p className="quiet">You can also choose places by selecting them on the map.</p>}
+      {status === 'idle' && <p className="quiet">You can also select places on the map. The next one sets {nextPick === 'from' ? 'From' : 'To'}.</p>}
+      <Announce>{status === 'done' && `Route found: ${name(answer.source)} to ${name(answer.target)}, ${answer.path.length} stops`}</Announce>
       {status === 'failed' && <Notice>{message}</Notice>}
       {answer && (
         <div aria-busy={busy}>

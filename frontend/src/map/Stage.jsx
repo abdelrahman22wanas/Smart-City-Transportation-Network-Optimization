@@ -3,7 +3,9 @@ import { createPortal } from 'react-dom';
 import { restingScene } from './scene.js';
 import { useNetworkState } from '../app/network.jsx';
 
-const CityMap = lazy(() => import('./CityMap.jsx'));
+// Losing the map must not take the tools with it.
+const NoMap = () => <p className="map-problem" role="status">The map didn’t load. Reload the page to try again. The tools and results still work.</p>;
+const CityMap = lazy(() => import('./CityMap.jsx').catch(() => ({ default: NoMap })));
 const StageContext = createContext(null);
 
 export function StageProvider({ children }) {

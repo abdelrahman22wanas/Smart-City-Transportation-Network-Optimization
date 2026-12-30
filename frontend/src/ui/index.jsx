@@ -149,3 +149,8 @@ export function Stops({ ids }) {
     </ol>
   );
 }
+
+/** Tells screen readers a result has arrived. Keep it mounted; change its text. */
+export function Announce({ children }) {
+  return <p className="visually-hidden" role="status">{children}</p>;
+}
